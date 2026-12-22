@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tianrui Gu's defensive security brief on password practices, account authentication, and the shared responsibilities of users and service designers.">
+  <meta name="theme-color" content="#132b45">
+  <title>Password Security in Practice — Tianrui Gu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="../../">TIANRUI GU <span>/ Research</span></a>
+    <a class="nav-link" href="../../files/Tianrui_Gu_Password_Security_Brief.pdf">Download brief <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Research portfolio · Security brief 01</p>
+        <h1 id="title">Password security,<br><em>in practice.</em></h1>
+        <p class="dek">A defensive perspective on account authentication—and the responsibilities shared by people and the services they use.</p>
+        <div class="author"><span class="monogram" aria-hidden="true">TG</span><div><strong>Tianrui Gu</strong><span>Duke Kunshan University</span></div></div>
+        <a class="button" href="../../files/Tianrui_Gu_Password_Security_Brief.pdf">Read the PDF <span aria-hidden="true">↗</span></a>
+        <p class="edition">Portfolio edition · December 2026 · 3 pages</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Conceptual illustration of four complementary controls: unique credentials, protected sign-in, secure storage, and recovery.">
+        <svg viewBox="0 0 460 460" aria-hidden="true">
+          <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d4e3e5"/></pattern></defs>
+          <rect x="0" y="0" width="460" height="460" rx="32" fill="#eff6f6"/>
+          <rect x="18" y="18" width="424" height="424" rx="20" fill="url(#dots)"/>
+          <circle cx="230" cy="218" r="138" fill="none" stroke="#b6cecf" stroke-dasharray="4 8"/>
+          <path d="M230 80V356M92 218H368" stroke="#c8d9da" stroke-width="1.5"/>
+          <rect x="153" y="139" width="154" height="158" rx="30" fill="#132b45"/>
+          <path d="M200 213v-21a30 30 0 0 1 60 0v21" fill="none" stroke="#f5f7fa" stroke-width="7" stroke-linecap="round"/>
+          <rect x="187" y="211" width="86" height="62" rx="12" fill="#f5f7fa"/>
+          <circle cx="230" cy="238" r="6" fill="#167a78"/><path d="M230 243v10" stroke="#167a78" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#d8e2e8"><rect x="151" y="42" width="158" height="55" rx="12"/><rect x="287" y="190" width="157" height="55" rx="12"/><rect x="151" y="339" width="158" height="55" rx="12"/><rect x="16" y="190" width="157" height="55" rx="12"/></g>
+          <g fill="#132b45" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600"><text x="230" y="75">Unique credentials</text><text x="365" y="223">Protected sign-in</text><text x="230" y="372">Secure storage</text><text x="94" y="223">Recovery</text></g>
+          <text x="230" y="431" fill="#526473" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">A SHARED DESIGN RESPONSIBILITY</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="context-band">
+      <div class="shell context-grid">
+        <div><span class="eyebrow">Project context</span><p>Yuan Pei Young Scholars Program<br>Peking University · June–August 2024</p></div>
+        <div><span class="eyebrow">Advisor</span><p>Prof. Lianghuan Kang<br>Peking University</p></div>
+        <div><span class="eyebrow">This edition</span><p>A separately dated synthesis<br>of defensive authentication guidance</p></div>
+      </div>
+    </div>
+
+    <section class="section shell" aria-labelledby="perspective-title">
+      <div class="section-intro"><p class="eyebrow">01 / Perspective</p><h2 id="perspective-title">Protect the whole account.</h2><p>A useful security recommendation connects a user's choices with the system around them. This brief brings together guidance from NIST and OWASP across credential selection, authentication, storage, and recovery. <a href="#references">[1–4]</a></p></div>
+      <div class="three-grid">
+        <article class="principle"><span class="index">01</span><h3>Choose well.</h3><p>Use long, unique credentials. A password manager can make that practical across different services.</p><span class="tag">Credential practices</span></article>
+        <article class="principle"><span class="index">02</span><h3>Add protection.</h3><p>Enable MFA. Prefer phishing-resistant options, such as FIDO/WebAuthn passkeys or security keys, where supported.</p><span class="tag">Authentication</span></article>
+        <article class="principle"><span class="index">03</span><h3>Design the service.</h3><p>Support secure storage, account-level rate limiting, and carefully protected recovery and factor replacement.</p><span class="tag">Defensive engineering</span></article>
+      </div>
+      <p class="caption">Conceptual organization of recommended controls; no ranking or measured security improvement is implied. Sources: [1–4].</p>
+    </section>
+
+    <section class="guidance-section" aria-labelledby="guidance-title">
+      <div class="shell section">
+        <p class="eyebrow">02 / Responsibilities</p><h2 id="guidance-title">People and systems.</h2>
+        <div class="two-grid">
+          <article class="responsibility"><div class="role">For account holders</div><h3>Make secure habits sustainable.</h3><ul><li>Use a different password for each service, supported by a password manager.</li><li>Enable MFA and choose phishing-resistant authentication where available.</li><li>Protect recovery codes and the accounts used for recovery.</li><li>Change credentials when compromise is suspected; review any accounts that shared them.</li></ul><a class="source-link" href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance ↗</a></article>
+          <article class="responsibility"><div class="role">For service designers</div><h3>Build protection into the workflow.</h3><ul><li>Allow password managers, autofill, and paste; block common or compromised passwords.</li><li>Apply account-level rate limits and appropriate monitoring.</li><li>Use suitable salted password hashing. OWASP recommends Argon2id for new systems where available.</li><li>Protect recovery and authenticator enrollment or replacement.</li></ul><a class="source-link" href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP implementation guidance ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell policy-section" aria-labelledby="policy-title">
+      <div class="section-intro"><p class="eyebrow">03 / Policy reference</p><h2 id="policy-title">Length, with context.</h2><p>NIST SP 800-63B-4 distinguishes password-only authentication from passwords used within MFA. These values describe service policy, rather than measured outcomes or a guarantee of account security. <a href="#ref-1">[1]</a></p></div>
+      <div class="policy-table-wrap"><table><caption class="sr-only">Summary of NIST SP 800-63B-4 password-length policy</caption><thead><tr><th scope="col">Context</th><th scope="col">Length</th><th scope="col">Guidance</th></tr></thead><tbody><tr><th scope="row">Password used alone</th><td class="number">15+</td><td>Require at least 15 characters for single-factor password authentication.</td></tr><tr><th scope="row">Password within MFA</th><td class="number">8+</td><td>A shorter minimum may be permitted, but must still be at least eight characters.</td></tr><tr><th scope="row">Maximum supported length</th><td class="number">64+</td><td>Permit a maximum password length of at least 64 characters.</td></tr></tbody></table></div>
+      <p class="caption">The first two rows describe minimums. The third describes a supported maximum. NIST uses SHALL for the minimums and SHOULD for the supported maximum.</p>
+      <aside class="callout"><span class="callout-label">Update an older habit</span><p>NIST disallows additional composition rules and routine periodic password changes without evidence of compromise. Support long credentials, block known weak choices, and make secure authentication usable. <a href="#ref-1">[1]</a></p></aside>
+    </section>
+
+    <section class="conclusion-section" aria-labelledby="conclusion-title"><div class="shell conclusion"><div><p class="eyebrow">04 / Conclusion</p><h2 id="conclusion-title">Security is a shared<br>design responsibility.</h2></div><p>Long, unique passwords and a password manager are practical user-side measures. MFA, suitable password hashing, rate limiting, and recovery controls address complementary responsibilities on the service side. These recommendations are grounded in standards and engineering guidance. <a href="#references">[1–4]</a></p></div></section>
+
+    <section class="section shell evidence" aria-labelledby="evidence-title"><div class="section-intro"><p class="eyebrow">05 / Interpretation</p><h2 id="evidence-title">Clear about the evidence.</h2><p>This retrospective portfolio edition connects an early educational project to a defensive question. Its diagrams organize concepts; they do not represent new experimental measurements.</p></div><div class="three-grid limits"><article><h3>Scope</h3><p>A literature-based synthesis of defensive account authentication, separate from the original 2024 submission.</p></article><article><h3>Limitations</h3><p>No new deployment trial, effectiveness estimate, or comparative performance result is claimed.</p></article><article><h3>Dates</h3><p>Project context: 2024. Guidance reviewed: December 22, 2026. Recheck applicable guidance before implementation.</p></article></div></section>
+
+    <section class="references shell" id="references" aria-labelledby="references-title"><p class="eyebrow">Sources</p><h2 id="references-title">References &amp; further reading</h2><ol><li id="ref-1"><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4</a><span>Digital Identity Guidelines: Authentication and Authenticator Management.</span></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP · Authentication Cheat Sheet</a><span>Password policy, sign-in controls, and recovery.</span></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP · Password Storage Cheat Sheet</a><span>Password hashing, salts, and maintained implementations.</span></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html">OWASP · Multifactor Authentication Cheat Sheet</a><span>MFA, passkeys, authenticator management, and recovery.</span></li></ol></section>
+  </main>
+
+  <footer class="shell site-footer"><div><strong>Tianrui Gu</strong><span>Research portfolio · December 2026</span></div><a href="mailto:tg297@duke.edu">tg297@duke.edu ↗</a></footer>
+</body>
+</html>
